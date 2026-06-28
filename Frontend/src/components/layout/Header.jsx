@@ -2,7 +2,7 @@ import { FiCheckCircle } from 'react-icons/fi'
 
 export default function Header() {
   return (
-    <header className="mb-8 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#172554] via-[#312e81] to-[#155e75] px-6 py-7 text-white shadow-xl shadow-indigo-950/15 sm:px-9 sm:py-9">
+    <header className="mb-8 overflow-hidden rounded-[28px] bg-linear-to-br from-[#172554] via-[#312e81] to-[#155e75] px-6 py-7 text-white shadow-xl shadow-indigo-950/15 sm:px-9 sm:py-9">
       <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
         <div>
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-indigo-50 backdrop-blur">

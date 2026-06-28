@@ -16,18 +16,18 @@ export default function TaskCard({ task, setTasks, onEdit }) {
   }
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm shadow-slate-200/50 transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-100/60">
+    <article className="group min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm shadow-slate-200/50 transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-100/60">
       <div className={`h-1 ${task.priority === 'high' ? 'bg-rose-500' : task.priority === 'medium' ? 'bg-amber-400' : 'bg-emerald-500'}`} />
-      <div className="p-5">
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
+      <div className="p-4 sm:p-5">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+          <div className="min-w-0 flex-1">
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <Badge color={task.priority}><FiFlag /> {task.priority} priority</Badge>
               <Badge color={task.status}>{task.status === 'todo' ? 'Ready next' : task.status === 'in-progress' ? 'In motion' : 'Completed'}</Badge>
             </div>
             <h3 className="break-words text-base font-semibold tracking-tight text-slate-900">{task.title}</h3>
           </div>
-          <div className="flex shrink-0 items-center gap-1">
+          <div className="flex shrink-0 items-center gap-1 self-end sm:self-start">
             <button type="button" onClick={() => onEdit(task)} className="icon-button text-indigo-600 hover:bg-indigo-50" aria-label={`Edit ${task.title}`} title="Edit task">
               <FiEdit2 />
             </button>
@@ -37,11 +37,11 @@ export default function TaskCard({ task, setTasks, onEdit }) {
           </div>
         </div>
 
-        {task.description && <p className="mt-3 text-sm leading-6 text-slate-600">{task.description}</p>}
+        {task.description && <p className="mt-3 break-words text-sm leading-6 text-slate-600">{task.description}</p>}
 
-        <div className="mt-4 flex items-center gap-2 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
-          <FiCalendar className="text-cyan-700" />
-          <span>{task.dueDate ? `Due ${formatDate(task.dueDate)}` : 'No deadline set'}</span>
+        <div className="mt-4 flex min-w-0 items-center gap-2 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
+          <FiCalendar className="shrink-0 text-cyan-700" />
+          <span className="min-w-0 break-words">{task.dueDate ? `Due ${formatDate(task.dueDate)}` : 'No deadline set'}</span>
         </div>
       </div>
     </article>
