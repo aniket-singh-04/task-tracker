@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #0f172a;
+  background: #f4f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
 * {
   scrollbar-width: thin;
   box-sizing: border-box;
@@ -10,17 +18,16 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: #94a3b8;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #64748b;
 }
 
 html {
-  /* overflow-x: hidden; */
-  scrollbar-gutter: auto;
+  scrollbar-gutter: stable;
 }
 
 
@@ -31,4 +38,56 @@ html {
 
 #root {
   min-height: 100vh;
-} 
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 10% 0%, rgb(224 231 255 / 0.65), transparent 28rem),
+    radial-gradient(circle at 100% 35%, rgb(207 250 254 / 0.5), transparent 30rem),
+    #f4f7fb;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+::selection {
+  color: #1e1b4b;
+  background: #c7d2fe;
+}
+
+@layer components {
+  .field-label {
+    @apply text-xs font-medium text-slate-600;
+  }
+
+  .form-control {
+    @apply w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100;
+  }
+
+  .filter-select {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 outline-none transition hover:border-slate-300 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100;
+  }
+
+  .icon-button {
+    @apply flex h-9 w-9 items-center justify-center rounded-xl text-sm transition active:scale-95;
+  }
+}

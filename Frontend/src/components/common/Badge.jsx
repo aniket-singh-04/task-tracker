@@ -4,14 +4,14 @@ export default function Badge({ children, color }) {
   return (
     <span
       className={clsx(
-        'px-2 py-1 rounded-full text-xs font-semibold',
+        'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium capitalize',
         {
-          low: 'bg-green-100 text-green-700',
-          medium: 'bg-yellow-100 text-yellow-700',
-          high: 'bg-red-100 text-red-700',
-          todo: 'bg-slate-100 text-slate-600',
-          'in-progress': 'bg-blue-100 text-blue-700',
-          done: 'bg-emerald-100 text-emerald-700',
+          low: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200',
+          medium: 'bg-amber-50 text-amber-700 ring-1 ring-amber-200',
+          high: 'bg-rose-50 text-rose-700 ring-1 ring-rose-200',
+          todo: 'bg-slate-100 text-slate-600 ring-1 ring-slate-200',
+          'in-progress': 'bg-cyan-50 text-cyan-700 ring-1 ring-cyan-200',
+          done: 'bg-teal-50 text-teal-700 ring-1 ring-teal-200',
         }[color],
       )}
     >

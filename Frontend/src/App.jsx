@@ -5,16 +5,24 @@ import StatsCards from './components/layout/StatsCards'
 import { useTasks } from './hooks/useTasks'
 import TaskBoard from './components/board/TaskBoard'
 import TaskForm from './components/form/TaskForm'
+import { useDebounce } from './hooks/useDebounce'
 
 function App() {
   const [filters, setFilters] = useState({
-    status: '',
-    priority: '',
-    search: '',
+    status: 'all',
+    priority: 'all',
     sort: 'newest',
   })
+  const [search, setSearch] = useState('')
+  const [editingTask, setEditingTask] = useState(null)
+  const debouncedSearch = useDebounce(search, 350)
 
-  const { tasks, setTasks, loading } = useTasks(filters)
+  const queryFilters = useMemo(
+    () => ({ ...filters, search: debouncedSearch }),
+    [filters, debouncedSearch],
+  )
+
+  const { tasks, setTasks, loading } = useTasks(queryFilters)
 
   const stats = useMemo(() => {
     return tasks.reduce(
@@ -33,14 +41,25 @@ function App() {
 
       <StatsCards stats={stats} />
 
-      <div className="grid lg:grid-cols-[380px_1fr] gap-6">
-        <TaskForm setTasks={setTasks} />
+      <div className="grid items-start gap-7 lg:grid-cols-[370px_minmax(0,1fr)]">
+        <TaskForm
+          key={editingTask?._id || 'new-task'}
+          editingTask={editingTask}
+          onCancel={() => setEditingTask(null)}
+          setTasks={setTasks}
+        />
         <TaskBoard
           tasks={tasks}
           setTasks={setTasks}
           loading={loading}
           filters={filters}
           setFilters={setFilters}
+          search={search}
+          setSearch={setSearch}
+          onEdit={(task) => {
+            setEditingTask(task)
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+          }}
         />
       </div>
     </PageContainer>

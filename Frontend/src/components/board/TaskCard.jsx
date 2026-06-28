@@ -1,9 +1,10 @@
-import { FiTrash2 } from 'react-icons/fi'
+import { FiCalendar, FiEdit2, FiFlag, FiTrash2 } from 'react-icons/fi'
 import { taskApi } from '../../api/taskApi'
 import { formatDate } from '../../utils/formatDate'
 import toast from 'react-hot-toast'
+import Badge from '../common/Badge'
 
-export default function TaskCard({ task, setTasks }) {
+export default function TaskCard({ task, setTasks, onEdit }) {
   const deleteTask = async () => {
     try {
       await taskApi.deleteTask(task._id)
@@ -15,37 +16,34 @@ export default function TaskCard({ task, setTasks }) {
   }
 
   return (
-    <div className="bg-white border rounded-2xl p-4 shadow-sm hover:shadow-md transition">
-      <div className="flex justify-between">
-        <h3 className="font-semibold text-slate-900">{task.title}</h3>
+    <article className="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm shadow-slate-200/50 transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-100/60">
+      <div className={`h-1 ${task.priority === 'high' ? 'bg-rose-500' : task.priority === 'medium' ? 'bg-amber-400' : 'bg-emerald-500'}`} />
+      <div className="p-5">
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              <Badge color={task.priority}><FiFlag /> {task.priority} priority</Badge>
+              <Badge color={task.status}>{task.status === 'todo' ? 'Ready next' : task.status === 'in-progress' ? 'In motion' : 'Completed'}</Badge>
+            </div>
+            <h3 className="break-words text-base font-semibold tracking-tight text-slate-900">{task.title}</h3>
+          </div>
+          <div className="flex shrink-0 items-center gap-1">
+            <button type="button" onClick={() => onEdit(task)} className="icon-button text-indigo-600 hover:bg-indigo-50" aria-label={`Edit ${task.title}`} title="Edit task">
+              <FiEdit2 />
+            </button>
+            <button type="button" onClick={deleteTask} className="icon-button text-rose-600 hover:bg-rose-50" aria-label={`Delete ${task.title}`} title="Delete task">
+              <FiTrash2 />
+            </button>
+          </div>
+        </div>
 
-        <button onClick={deleteTask}>
-          <FiTrash2 className="text-red-500" />
-        </button>
+        {task.description && <p className="mt-3 text-sm leading-6 text-slate-600">{task.description}</p>}
+
+        <div className="mt-4 flex items-center gap-2 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
+          <FiCalendar className="text-cyan-700" />
+          <span>{task.dueDate ? `Due ${formatDate(task.dueDate)}` : 'No deadline set'}</span>
+        </div>
       </div>
-
-      <p className="text-sm text-slate-600 mt-1">
-        {task.description}
-      </p>
-
-      <div className="flex justify-between items-center mt-4 text-sm text-slate-500">
-        <span>Due: {formatDate(task.dueDate)}</span>
-
-        <span
-          className={`
-            px-2 py-1 rounded-full text-xs font-semibold
-            ${
-              task.status === 'done'
-                ? 'bg-green-100 text-green-700'
-                : task.status === 'in-progress'
-                ? 'bg-blue-100 text-blue-700'
-                : 'bg-slate-100 text-slate-600'
-            }
-          `}
-        >
-          {task.status}
-        </span>
-      </div>
-    </div>
+    </article>
   )
 }
