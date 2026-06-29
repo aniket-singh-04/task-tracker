@@ -1,4 +1,5 @@
 import taskRoutes from './routes/taskRoutes.js'
+import authRoutes from './routes/authRoutes.js'
 import { connectDB } from './config/db.js'
 import express from 'express'
 import dotenv from 'dotenv'
@@ -24,6 +25,7 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok' })
 })
 
+app.use('/api/auth', authRoutes)
 app.use('/api/tasks', taskRoutes)
 
 connectDB()

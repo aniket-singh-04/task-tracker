@@ -15,7 +15,7 @@ const sendValidationError = (error, res) => {
 export const getTasks = async (req, res) => {
   try {
     const { status, priority, sort = 'newest', search = '' } = req.query
-    const query = {}
+    const query = { owner: req.user._id }
 
     if (status && status !== 'all') query.status = status
     if (priority && priority !== 'all') query.priority = priority
@@ -42,7 +42,10 @@ export const getTasks = async (req, res) => {
 
 export const createTask = async (req, res) => {
   try {
-    const task = await Task.create(req.body)
+    const task = await Task.create({
+      ...req.body,
+      owner: req.user._id,
+    })
     res.status(201).json(task)
   } catch (error) {
     sendValidationError(error, res)
@@ -55,10 +58,16 @@ export const updateTask = async (req, res) => {
       return res.status(400).json({ message: 'Invalid task id' })
     }
 
-    const task = await Task.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,
-      runValidators: true,
-    })
+    const { owner: _owner, ...updates } = req.body
+
+    const task = await Task.findOneAndUpdate(
+      { _id: req.params.id, owner: req.user._id },
+      updates,
+      {
+        new: true,
+        runValidators: true,
+      },
+    )
 
     if (!task) return res.status(404).json({ message: 'Task not found' })
     res.json(task)
@@ -73,7 +82,10 @@ export const deleteTask = async (req, res) => {
       return res.status(400).json({ message: 'Invalid task id' })
     }
 
-    const task = await Task.findByIdAndDelete(req.params.id)
+    const task = await Task.findOneAndDelete({
+      _id: req.params.id,
+      owner: req.user._id,
+    })
     if (!task) return res.status(404).json({ message: 'Task not found' })
 
     res.json({ message: 'Task deleted' })

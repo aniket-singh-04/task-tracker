@@ -25,7 +25,7 @@ export default function TaskCard({ task, setTasks, onEdit }) {
               <Badge color={task.priority}><FiFlag /> {task.priority} priority</Badge>
               <Badge color={task.status}>{task.status === 'todo' ? 'Ready next' : task.status === 'in-progress' ? 'In motion' : 'Completed'}</Badge>
             </div>
-            <h3 className="break-words text-base font-semibold tracking-tight text-slate-900">{task.title}</h3>
+            <h3 className="word-break-words text-base font-semibold tracking-tight text-slate-900">{task.title}</h3>
           </div>
           <div className="flex shrink-0 items-center gap-1 self-end sm:self-start">
             <button type="button" onClick={() => onEdit(task)} className="icon-button text-indigo-600 hover:bg-indigo-50" aria-label={`Edit ${task.title}`} title="Edit task">
@@ -37,11 +37,11 @@ export default function TaskCard({ task, setTasks, onEdit }) {
           </div>
         </div>
 
-        {task.description && <p className="mt-3 break-words text-sm leading-6 text-slate-600">{task.description}</p>}
+        {task.description && <p className="mt-3 word-break-words text-sm leading-6 text-slate-600">{task.description}</p>}
 
         <div className="mt-4 flex min-w-0 items-center gap-2 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
           <FiCalendar className="shrink-0 text-cyan-700" />
-          <span className="min-w-0 break-words">{task.dueDate ? `Due ${formatDate(task.dueDate)}` : 'No deadline set'}</span>
+          <span className="min-w-0 wrap-break-word">{task.dueDate ? `Due ${formatDate(task.dueDate)}` : 'No deadline set'}</span>
         </div>
       </div>
     </article>

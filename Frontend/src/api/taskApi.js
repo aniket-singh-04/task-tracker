@@ -1,21 +1,17 @@
-const API_URL = import.meta.env.VITE_API_URL || 'https://task-tracker-a86i.onrender.com'
-
-async function handleResponse(res) {
-  const data = await res.json()
-  if (!res.ok) throw new Error(data.message || 'Something went wrong')
-  return data
-}
+import { API_URL, authHeaders, handleResponse } from './apiClient'
 
 export const taskApi = {
   getTasks: async (query) => {
-    const res = await fetch(`${API_URL}/tasks?${query}`)
+    const res = await fetch(`${API_URL}/tasks?${query}`, {
+      headers: authHeaders(),
+    })
     return handleResponse(res)
   },
 
   createTask: async (payload) => {
     const res = await fetch(`${API_URL}/tasks`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...authHeaders() },
       body: JSON.stringify(payload),
     })
     return handleResponse(res)
@@ -24,7 +20,7 @@ export const taskApi = {
   updateTask: async (id, payload) => {
     const res = await fetch(`${API_URL}/tasks/${id}`, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...authHeaders() },
       body: JSON.stringify(payload),
     })
     return handleResponse(res)
@@ -32,7 +28,8 @@ export const taskApi = {
 
   deleteTask: async (id) => {
     const res = await fetch(`${API_URL}/tasks/${id}`, {
-      method: 'DELETE' ,
+      method: 'DELETE',
+      headers: authHeaders(),
     })
     return handleResponse(res)
   },

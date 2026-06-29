@@ -2,9 +2,9 @@ import { useEffect, useState, useMemo } from 'react'
 import { taskApi } from '../api/taskApi'
 import toast from 'react-hot-toast'
 
-export function useTasks(filters) {
+export function useTasks(filters, enabled = true) {
   const [tasks, setTasks] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(enabled)
 
   const query = useMemo(() => {
     const params = new URLSearchParams()
@@ -20,6 +20,12 @@ export function useTasks(filters) {
     let ignore = false
 
     async function load() {
+      if (!enabled) {
+        setTasks([])
+        setLoading(false)
+        return
+      }
+
       try {
         setLoading(true)
         const data = await taskApi.getTasks(query)
@@ -35,7 +41,7 @@ export function useTasks(filters) {
     return () => {
       ignore = true
     }
-  }, [query])
+  }, [query, enabled])
 
   return { tasks, setTasks, loading }
 }
